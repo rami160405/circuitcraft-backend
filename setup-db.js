@@ -5,18 +5,19 @@ require("dotenv").config();
 async function main() {
   try {
     const connection = await mysql.createConnection({
-      host: process.env.MYSQL_HOST || "localhost",
-      user: process.env.MYSQL_USER || "root",
-      password: process.env.MYSQL_PASSWORD || process.env.DB_PASS,
-      database: process.env.MYSQL_DATABASE || null, // Will create if not exists
+      host: process.env.MYSQLHOST || "localhost",
+      port: parseInt(process.env.MYSQLPORT) || 3306,
+      user: process.env.MYSQLUSER || "root",
+      password: process.env.MYSQLPASSWORD || "",
+      database: process.env.MYSQLDATABASE || null, // Will create if not exists
       multipleStatements: true,
     });
 
     console.log("✅ Connected to MySQL");
 
     // 1) Create database (only if not using Railway's pre-created database)
-    const dbName = process.env.MYSQL_DATABASE || "circuitcraft";
-    if (!process.env.MYSQL_DATABASE) {
+    const dbName = process.env.MYSQLDATABASE || "circuitcraft";
+    if (!process.env.MYSQLDATABASE) {
       await connection.query(`
         CREATE DATABASE IF NOT EXISTS ${dbName}
         CHARACTER SET utf8mb4
